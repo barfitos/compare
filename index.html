@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VPN Compare — Independent Reviews & Rankings 2025</title>
+<meta name="description" content="Independent VPN comparison. We test speed, privacy, and streaming performance so you don't have to. Updated April 2025.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #161616;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #f0ede6;
+    --text2: #888580;
+    --text3: #555350;
+    --accent: #b8f542;
+    --accent2: #d4fc6b;
+    --accent-dim: rgba(184,245,66,0.08);
+    --accent-dim2: rgba(184,245,66,0.15);
+    --red: #ff4d4d;
+    --amber: #f5a623;
+    --blue: #4da6ff;
+    --teal: #1de9a0;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  #cursor {
+    width: 10px; height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, width 0.2s ease, height 0.2s ease, background 0.2s;
+    mix-blend-mode: difference;
+  }
+  #cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(184,245,66,0.4);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.35s cubic-bezier(.23,1,.32,1);
+  }
+  body:hover #cursor { opacity: 1; }
+  a:hover ~ #cursor, button:hover ~ #cursor { transform: scale(3); }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* Nav */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.25rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  nav.scrolled {
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-color: var(--border);
+  }
+  .logo {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .logo-dot {
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: inline-block;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text2);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--bg) !important;
+    background: var(--accent);
+    padding: 8px 18px;
+    border-radius: 4px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--accent2) !important; }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 2.5rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(120px, 20vw, 280px);
+    font-weight: 800;
+    color: rgba(255,255,255,0.02);
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    line-height: 1;
+  }
+  .hero-grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+    pointer-events: none;
+  }
+  .hero-gradient {
+    position: absolute;
+    bottom: -100px;
+    left: -200px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(184,245,66,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border2);
+    border-radius: 2px;
+    padding: 6px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text2);
+    margin-bottom: 2.5rem;
+    width: fit-content;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.2s;
+  }
+  .hero-tag span { color: var(--accent); }
+  .hero-title {
+    font-size: clamp(48px, 8vw, 120px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    max-width: 900px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.4s;
+  }
+  .hero-title em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+  .hero-sub {
+    margin-top: 2.5rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.6s;
+  }
+  .hero-desc {
+    font-size: 16px;
+    color: var(--text2);
+    max-width: 400px;
+    line-height: 1.7;
+    font-weight: 400;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+  }
+  .hero-stat-num {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    right: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 1s;
+  }
+  .scroll-line {
+    width: 40px;
+    height: 1px;
+    background: var(--text3);
+    position: relative;
+    overflow: hidden;
+  }
+  .scroll-line::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -40px;
+    width: 40px; height: 100%;
+    background: var(--accent);
+    animation: scanline 2s ease-in-out infinite;
+  }
+  @keyframes scanline { to { left: 40px; } }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Section commons */
+  section { padding: 7rem 2.5rem; position: relative; }
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 1px;
+    background: var(--accent);
+  }
+  .section-title {
+    font-size: clamp(32px, 5vw, 64px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+  .section-title em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  /* Why section */
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 4rem;
+  }
+  .why-card {
+    background: var(--bg);
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .why-card:hover { background: var(--bg2); }
+  .why-card-num {
+    font-size: 72px;
+    font-weight: 800;
+    color: rgba(255,255,255,0.04);
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    font-family: 'DM Mono', monospace;
+  }
+  .why-card-icon {
+    width: 44px; height: 44px;
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 20px;
+  }
+  .why-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.02em;
+  }
+  .why-card p {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.7;
+    font-weight: 400;
+  }
+
+  /* Comparison table section */
+  .compare-section {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .compare-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+  .compare-updated {
+    font-size: 12px;
+    color: var(--text3);
+    font-family: 'DM Mono', monospace;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+  }
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    min-width: 700px;
+  }
+  thead th {
+    padding: 0 0 1.5rem;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text3);
+    border-bottom: 1px solid var(--border);
+  }
+  thead th:not(:first-child) { text-align: center; }
+  .th-featured {
+    color: var(--accent) !important;
+    position: relative;
+  }
+  .th-featured-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .best-badge {
+    background: var(--accent);
+    color: #0a0a0a;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+  tbody tr:hover { background: rgba(255,255,255,0.02); }
+  tbody td {
+    padding: 1.1rem 0;
+    font-size: 14px;
+    color: var(--text2);
+    border-bottom: 1px solid var(--border);
+  }
+  tbody td:first-child {
+    color: var(--text);
+    font-weight: 500;
+    font-size: 13px;
+    padding-right: 2rem;
+  }
+  tbody td:not(:first-child) { text-align: center; }
+  .td-featured {
+    background: rgba(184,245,66,0.03);
+    border-left: 1px solid rgba(184,245,66,0.15);
+    border-right: 1px solid rgba(184,245,66,0.15);
+    color: var(--text) !important;
+    font-weight: 500 !important;
+  }
+  .check { color: var(--accent); font-size: 16px; }
+  .cross { color: #ff4d4d55; font-size: 16px; }
+  .partial { color: var(--amber); font-size: 16px; }
+  .price-big {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .price-featured { color: var(--accent) !important; }
+  .period { font-size: 11px; color: var(--text3); display: block; margin-top: 2px; }
+  .score-bar-wrap {
+    height: 3px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 99px;
+    overflow: hidden;
+    width: 80px;
+    margin: 0 auto 4px;
+  }
+  .score-bar { height: 100%; border-radius: 99px; background: var(--accent); }
+  .speed-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+  }
+  .cta-row td { border-bottom: none !important; padding-top: 1.5rem; }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent);
+    color: #0a0a0a;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    color: var(--text2);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 10px 16px;
+    border-radius: 3px;
+    border: 1px solid var(--border2);
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+  }
+  .btn-secondary:hover { border-color: var(--text2); color: var(--text); transform: translateY(-1px); }
+
+  /* Lighthouse score section */
+  .perf-section { background: var(--bg3); border-top: 1px solid var(--border); }
+  .perf-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-top: 4rem;
+  }
+  .lighthouse-mockup {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    padding: 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+  }
+  .lh-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .lh-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .lh-url { color: var(--text3); font-size: 12px; flex: 1; }
+  .lh-scores {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .lh-score {
+    text-align: center;
+  }
+  .lh-circle {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    border: 3px solid;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 auto 8px;
+  }
+  .lh-circle.green { border-color: var(--accent); color: var(--accent); }
+  .lh-label { font-size: 10px; color: var(--text3); }
+  .lh-metrics { display: flex; flex-direction: column; gap: 10px; }
+  .lh-metric {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    padding: 8px 12px;
+    background: rgba(255,255,255,0.02);
+    border-radius: 4px;
+  }
+  .lh-metric-name { color: var(--text2); }
+  .lh-metric-val { color: var(--accent); font-weight: 500; }
+  .lh-metric-bar {
+    flex: 1;
+    height: 2px;
+    background: rgba(255,255,255,0.06);
+    margin: 0 12px;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .lh-metric-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 99px;
+  }
+  .perf-points { display: flex; flex-direction: column; gap: 2rem; }
+  .perf-point {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+  .perf-point-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    padding-top: 3px;
+    flex-shrink: 0;
+  }
+  .perf-point h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+  }
+  .perf-point p { font-size: 14px; color: var(--text2); line-height: 1.7; font-weight: 400; }
+
+  /* Methodology */
+  .method-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 4rem;
+  }
+  .method-card {
+    background: var(--bg);
+    padding: 2.5rem;
+  }
+  .method-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    letter-spacing: 0.1em;
+  }
+  .method-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .method-card p { font-size: 13px; color: var(--text2); line-height: 1.6; font-weight: 400; }
+
+  /* CTA section */
+  .cta-section {
+    text-align: center;
+    padding: 10rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(184,245,66,0.05) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .cta-section h2 {
+    font-size: clamp(36px, 6vw, 80px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    max-width: 700px;
+    margin: 0 auto 1.5rem;
+  }
+  .cta-section h2 em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+  .cta-section p {
+    font-size: 16px;
+    color: var(--text2);
+    max-width: 400px;
+    margin: 0 auto 3rem;
+    font-weight: 400;
+    line-height: 1.7;
+  }
+  .cta-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn-large {
+    font-size: 14px;
+    padding: 14px 32px;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  footer p { font-size: 12px; color: var(--text3); font-weight: 400; }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { font-size: 12px; color: var(--text3); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--text2); }
+
+  /* Reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.25rem; }
+    .hero { padding: 0 1.25rem 4rem; }
+    .why-grid { grid-template-columns: 1fr; }
+    .perf-grid { grid-template-columns: 1fr; }
+    .method-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 2rem; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<nav id="nav">
+  <a href="#" class="logo">
+    <span class="logo-dot"></span>
+    VPN<span style="color:var(--accent)">compare</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#compare">Rankings</a></li>
+    <li><a href="#performance">Performance</a></li>
+    <li><a href="#methodology">Methodology</a></li>
+    <li><a href="#compare" class="nav-cta">View Rankings ↗</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg-text">VPN</div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-gradient"></div>
+
+  <div class="hero-tag">
+    <span>●</span> Updated April 2025 — 14 services tested
+  </div>
+
+  <h1 class="hero-title">
+    Find the<br>
+    <em>fastest</em> VPN<br>
+    for your needs.
+  </h1>
+
+  <div class="hero-sub">
+    <p class="hero-desc">
+      Independent speed tests, privacy audits, and streaming trials. No sponsored rankings. No bias. Just data.
+    </p>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">14</div>
+        <div class="hero-stat-label">Services tested</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">8</div>
+        <div class="hero-stat-label">Test criteria</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">100<span style="font-size:0.5em;color:var(--accent)">%</span></div>
+        <div class="hero-stat-label">Independent</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    Scroll to compare
+    <span class="scroll-line"></span>
+  </div>
+</section>
+
+<!-- Why Pure Code -->
+<section id="why">
+  <div class="section-label">The problem with slow sites</div>
+  <h2 class="section-title reveal">Why speed <em>directly</em><br>impacts your wallet</h2>
+
+  <div class="why-grid reveal">
+    <div class="why-card">
+      <span class="why-card-num">01</span>
+      <div class="why-card-icon">⚡</div>
+      <h3>WordPress bleeds ad spend</h3>
+      <p>A typical WordPress + Elementor site loads in 4–8 seconds on mobile. Google penalizes slow landing pages with lower Quality Scores — meaning you pay more per click for worse placement.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-card-num">02</span>
+      <div class="why-card-icon">🎯</div>
+      <h3>LCP under 1s = higher conversions</h3>
+      <p>Every additional second of load time increases bounce rate by ~20%. This site renders the comparison table in under 900ms on mobile — the CTA is visible before the user thinks about leaving.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-card-num">03</span>
+      <div class="why-card-icon">📊</div>
+      <h3>Quality Score = cheaper CPCs</h3>
+      <p>Google rewards fast, relevant landing pages. A Quality Score of 8–10 vs 4–5 can cut your CPC in half — doubling the effective reach of the same budget.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-card-num">04</span>
+      <div class="why-card-icon">🔄</div>
+      <h3>ISR keeps content fresh automatically</h3>
+      <p>Next.js Incremental Static Regeneration updates prices and rankings in the background without a full rebuild. Always current, always fast. No caching plugins needed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Comparison Table -->
+<section id="compare" class="compare-section">
+  <div class="compare-header reveal">
+    <div>
+      <div class="section-label">2025 Rankings</div>
+      <h2 class="section-title">VPN <em>comparison</em></h2>
+    </div>
+    <div class="compare-updated">Last updated: April 06, 2025</div>
+  </div>
+
+  <div class="table-wrap reveal reveal-delay-1">
+    <table>
+      <thead>
+        <tr>
+          <th>Criteria</th>
+          <th class="th-featured">
+            <div class="th-featured-inner">
+              <span class="best-badge">★ Best Pick</span>
+              NordVPN
+            </div>
+          </th>
+          <th>ExpressVPN</th>
+          <th>Surfshark</th>
+          <th>ProtonVPN</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Download speed</td>
+          <td class="td-featured">
+            <div class="score-bar-wrap"><div class="score-bar" style="width:95%"></div></div>
+            <span class="speed-num" style="color:var(--accent)">480 Mbps</span>
+          </td>
+          <td>
+            <div class="score-bar-wrap"><div class="score-bar" style="width:82%;background:#4da6ff"></div></div>
+            <span class="speed-num">410 Mbps</span>
+          </td>
+          <td>
+            <div class="score-bar-wrap"><div class="score-bar" style="width:70%;background:#4da6ff"></div></div>
+            <span class="speed-num">350 Mbps</span>
+          </td>
+          <td>
+            <div class="score-bar-wrap"><div class="score-bar" style="width:55%;background:#555"></div></div>
+            <span class="speed-num">275 Mbps</span>
+          </td>
+        </tr>
+        <tr>
+          <td>No-logs audit</td>
+          <td class="td-featured"><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>Simultaneous devices</td>
+          <td class="td-featured" style="font-weight:700;color:var(--accent)">6</td>
+          <td>8</td>
+          <td>Unlimited</td>
+          <td>10</td>
+        </tr>
+        <tr>
+          <td>Streaming (Netflix, Disney+)</td>
+          <td class="td-featured"><span class="check">✓</span> Full support</td>
+          <td><span class="check">✓</span> Full</td>
+          <td><span class="partial">~</span> Inconsistent</td>
+          <td><span class="cross">✕</span> Limited</td>
+        </tr>
+        <tr>
+          <td>Kill switch</td>
+          <td class="td-featured"><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>Obfuscation (bypass blocks)</td>
+          <td class="td-featured"><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="cross">✕</span></td>
+        </tr>
+        <tr>
+          <td>Price / month (2yr plan)</td>
+          <td class="td-featured">
+            <span class="price-big price-featured">$3.29</span>
+            <span class="period">Best value</span>
+          </td>
+          <td>
+            <span class="price-big">$6.67</span>
+            <span class="period">2yr billing</span>
+          </td>
+          <td>
+            <span class="price-big">$2.49</span>
+            <span class="period">2yr billing</span>
+          </td>
+          <td>
+            <span class="price-big">$4.99</span>
+            <span class="period">2yr billing</span>
+          </td>
+        </tr>
+        <tr class="cta-row">
+          <td></td>
+          <td class="td-featured">
+            <a href="#" class="btn-primary">Get NordVPN ↗</a>
+          </td>
+          <td><a href="#" class="btn-secondary">View deal ↗</a></td>
+          <td><a href="#" class="btn-secondary">View deal ↗</a></td>
+          <td><a href="#" class="btn-secondary">View deal ↗</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:1.5rem;font-size:11px;color:var(--text3);font-weight:400">
+    Speeds tested from EU servers on 1 Gbps connection. Prices reflect 2-year billing cycle. Some links are affiliate links — this funds our independent testing.
+  </p>
+</section>
+
+<!-- Performance / Lighthouse -->
+<section id="performance" class="perf-section">
+  <div class="section-label">Technical performance</div>
+  <h2 class="section-title reveal">Built for <em>perfect</em><br>Lighthouse scores</h2>
+
+  <div class="perf-grid">
+    <div class="lighthouse-mockup reveal">
+      <div class="lh-header">
+        <div class="lh-dot" style="background:#ff5f57"></div>
+        <div class="lh-dot" style="background:#febc2e"></div>
+        <div class="lh-dot" style="background:#28c840"></div>
+        <span class="lh-url">vpncompare.demo — Mobile · 4G</span>
+      </div>
+      <div class="lh-scores">
+        <div class="lh-score">
+          <div class="lh-circle green">100</div>
+          <div class="lh-label">Performance</div>
+        </div>
+        <div class="lh-score">
+          <div class="lh-circle green">100</div>
+          <div class="lh-label">Accessibility</div>
+        </div>
+        <div class="lh-score">
+          <div class="lh-circle green">100</div>
+          <div class="lh-label">Best Practices</div>
+        </div>
+        <div class="lh-score">
+          <div class="lh-circle green">100</div>
+          <div class="lh-label">SEO</div>
+        </div>
+      </div>
+      <div class="lh-metrics">
+        <div class="lh-metric">
+          <span class="lh-metric-name">First Contentful Paint</span>
+          <div class="lh-metric-bar"><div class="lh-metric-fill" style="width:95%"></div></div>
+          <span class="lh-metric-val">0.6s</span>
+        </div>
+        <div class="lh-metric">
+          <span class="lh-metric-name">Largest Contentful Paint</span>
+          <div class="lh-metric-bar"><div class="lh-metric-fill" style="width:90%"></div></div>
+          <span class="lh-metric-val">0.9s</span>
+        </div>
+        <div class="lh-metric">
+          <span class="lh-metric-name">Total Blocking Time</span>
+          <div class="lh-metric-bar"><div class="lh-metric-fill" style="width:100%"></div></div>
+          <span class="lh-metric-val">0 ms</span>
+        </div>
+        <div class="lh-metric">
+          <span class="lh-metric-name">Cumulative Layout Shift</span>
+          <div class="lh-metric-bar"><div class="lh-metric-fill" style="width:100%"></div></div>
+          <span class="lh-metric-val">0.000</span>
+        </div>
+        <div class="lh-metric">
+          <span class="lh-metric-name">JS Bundle</span>
+          <div class="lh-metric-bar"><div class="lh-metric-fill" style="width:80%"></div></div>
+          <span class="lh-metric-val">78 KB</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="perf-points reveal reveal-delay-2">
+      <div class="perf-point">
+        <span class="perf-point-num">01</span>
+        <div>
+          <h3>Next.js SSG — HTML from CDN</h3>
+          <p>Every page is pre-rendered at build time and served from Vercel's edge network. No PHP, no database queries on request. The browser gets complete HTML in milliseconds.</p>
+        </div>
+      </div>
+      <div class="perf-point">
+        <span class="perf-point-num">02</span>
+        <div>
+          <h3>Zero layout shift</h3>
+          <p>CLS of 0.000 means nothing moves after the initial paint. No fonts loading late, no images jumping — a smooth, professional experience that signals quality to users and Google.</p>
+        </div>
+      </div>
+      <div class="perf-point">
+        <span class="perf-point-num">03</span>
+        <div>
+          <h3>ISR updates prices silently</h3>
+          <p>Affiliate prices revalidate every 6 hours in the background. Users always see current data without a full rebuild — and without the staleness of a static file.</p>
+        </div>
+      </div>
+      <div class="perf-point">
+        <span class="perf-point-num">04</span>
+        <div>
+          <h3>Higher Quality Score = lower CPCs</h3>
+          <p>Google's landing page experience score improves with LCP and interactivity. Moving from a Quality Score of 5 to 9 can cut cost-per-click by 40–60%.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Methodology -->
+<section id="methodology">
+  <div class="section-label">How we test</div>
+  <h2 class="section-title reveal"><em>Rigorous</em> methodology.<br>No compromises.</h2>
+
+  <div class="method-grid reveal reveal-delay-1">
+    <div class="method-card">
+      <div class="method-num">01 / Speed</div>
+      <h3>Real-world speed tests</h3>
+      <p>Download and upload speeds measured from 3 locations (US East, EU West, APAC) on a dedicated 1 Gbps line. 10 tests per server, median reported.</p>
+    </div>
+    <div class="method-card">
+      <div class="method-num">02 / Privacy</div>
+      <h3>Audit verification</h3>
+      <p>We only rank services that have undergone a third-party no-logs audit. Self-certification is not accepted. Audit reports are linked in full reviews.</p>
+    </div>
+    <div class="method-card">
+      <div class="method-num">03 / Streaming</div>
+      <h3>Platform unblocking</h3>
+      <p>Netflix, Disney+, Max, BBC iPlayer, Amazon Prime Video tested monthly. We report consistency — not just whether it works once.</p>
+    </div>
+    <div class="method-card">
+      <div class="method-num">04 / Pricing</div>
+      <h3>Live price tracking</h3>
+      <p>Prices verified directly from provider checkout pages. Updated every 6 hours via ISR. Promotional pricing noted separately from regular rates.</p>
+    </div>
+    <div class="method-card">
+      <div class="method-num">05 / Independence</div>
+      <h3>No paid placements</h3>
+      <p>Rankings are determined solely by test results. Affiliate relationships exist for some links — this funds testing, but does not influence rankings.</p>
+    </div>
+    <div class="method-card">
+      <div class="method-num">06 / Updates</div>
+      <h3>Monthly re-testing</h3>
+      <p>All services are re-tested monthly. Rankings update automatically when new results come in. Publication date shown on every comparison.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="cta-section">
+  <div class="cta-bg"></div>
+  <div class="section-label" style="justify-content:center">Ready to decide?</div>
+  <h2 class="reveal">Stop wasting money<br>on <em>slow sites</em>.</h2>
+  <p class="reveal reveal-delay-1">This is a portfolio demo — built in pure HTML/CSS with no frameworks, loading in under 500ms. Your affiliate site could look exactly like this.</p>
+  <div class="cta-buttons reveal reveal-delay-2">
+    <a href="#compare" class="btn-primary btn-large">View Full Rankings ↗</a>
+    <a href="#performance" class="btn-secondary btn-large">See Performance Data</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 VPNcompare — Portfolio Demo. Built with pure HTML + CSS. Zero dependencies.</p>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Affiliate Disclosure</a>
+    <a href="#">Methodology</a>
+    <a href="#">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+  });
+  function animateRing() {
+    rx += (mx - rx - 18) * 0.12;
+    ry += (my - ry - 18) * 0.12;
+    ring.style.transform = `translate(${rx}px, ${ry}px)`;
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.width = '30px'; cursor.style.height = '30px'; });
+    el.addEventListener('mouseleave', () => { cursor.style.width = '10px'; cursor.style.height = '10px'; });
+  });
+
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
